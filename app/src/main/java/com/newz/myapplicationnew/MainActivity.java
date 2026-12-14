@@ -1,6 +1,7 @@
 package com.newz.myapplicationnew;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
         Button addBtn;
         EditText num1, num2;
         TextView output;
+        Button websiteBtn;
 
         //2. BindUI with Java Object
         btnMultiply=findViewById(R.id.button4);
@@ -40,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
 
         output = findViewById(R.id.textView3);
 
+        websiteBtn = findViewById(R.id.button6);
         btnMultiply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -74,6 +77,15 @@ public class MainActivity extends AppCompatActivity {
                 // Display output
                 output.setText("Output: " + sum);
             }
+        });
+
+        websiteBtn.setOnClickListener(v -> {
+            Intent browserIntent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://paudelamit.com.np/")
+            );
+
+            startActivity(browserIntent);
         });
     }
 }
